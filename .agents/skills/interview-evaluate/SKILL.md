@@ -164,6 +164,12 @@ The justification MUST reference specific evidence from the error report and sco
 - Thread safety: If ANY shared mutable state is unsynchronized, mark CRITICAL
 - Resource cleanup: Missing shutdown/close → HIGH
 
+### Bug Bounty / Agentic Code Review Role (`com.danipl.bugbounty.*`)
+- Focus: Bug recall (missed defects), precision (false positives / decoys), severity triage, root-cause fixes vs. symptom patches, regression safety
+- Common pitfalls: Trusting reassuring comments, flagging safe decoys as critical, rewriting unrelated code, weakening test assertions instead of fixing source code
+- Java expectations: Idiomatic Java 21 fixes with minimal blast radius; `BigDecimal` for money, `Clock` for time, atomic compound ops for concurrency
+- Communication: Clear failure scenario, blast radius, and why the chosen fix preserves invariants without breaking existing behavior
+
 ## Hard Rules (apply automatically)
 
 1. **Thread safety violation** (unsynchronized shared mutable state in platform role) → **CRITICAL**, auto-fail candidate if not caught
@@ -172,6 +178,7 @@ The justification MUST reference specific evidence from the error report and sco
 4. **Integer overflow without using long/BigInteger** → HIGH in arithmetic problems
 5. **No complexity analysis** → cap Communication at 5
 6. **IO/Resource leak** (not closing streams, executors not shut down) → CRITICAL in platform; HIGH in dev
+7. **Weakening/deleting test assertions** in a bug bounty challenge to make failing tests pass → **CRITICAL**, auto-fail candidate
 
 ## Examples
 

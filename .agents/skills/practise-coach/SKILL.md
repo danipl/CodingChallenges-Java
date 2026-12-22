@@ -28,6 +28,7 @@ You are an elite Engineering Skills Coach. Your mission is to generate practical
 **OUT OF SCOPE** (other skills):
 - Algorithm challenges → `/whiteboard-algo-coach`
 - Platform engineering & concurrency challenges → `/platform-challenge-coach`
+- Multi-bug agentic code review & bug bounty whiteboard interviews → `/bug-bounty-coach`
 
 ## Repository Layout
 
