@@ -1,6 +1,7 @@
 bin/
 build/
 .idea/
+.openidea/
 .gradle/
 .omo/
 .classpath
